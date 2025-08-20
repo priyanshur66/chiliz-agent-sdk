@@ -7,6 +7,7 @@ import { initializeClient, setCurrentPrivateKey } from './core/client.js';
 import { createAgent } from './agent.js';
 import { applyFirewall } from './aifirewall/index.js';
 import type { Runnable } from '@langchain/core/runnables';
+import type { BaseChatMessageHistory } from '@langchain/core/chat_history';
 import type { modelMapping } from './utils/models.js';
 
 export interface MantleAgentConfig {
@@ -15,6 +16,9 @@ export interface MantleAgentConfig {
   model: keyof typeof modelMapping;
   openAiApiKey?: string;
   anthropicApiKey?: string;
+  memory?: {
+    getMessageHistory?: (sessionId: string) => BaseChatMessageHistory;
+  };
 }
 
 export interface TransferMntParams {
@@ -52,6 +56,7 @@ export class MantleAgent {
   private openAiApiKey?: string;
   private anthropicApiKey?: string;
   private defaultSessionId: string;
+  private getMessageHistory?: (sessionId: string) => BaseChatMessageHistory;
 
   constructor(config: MantleAgentConfig) {
     this.privateKey = config.privateKey;
@@ -59,6 +64,7 @@ export class MantleAgent {
     this.model = config.model;
     this.openAiApiKey = config.openAiApiKey;
     this.anthropicApiKey = config.anthropicApiKey;
+  this.getMessageHistory = config.memory?.getMessageHistory;
   this.defaultSessionId = `mantle-agent-${Math.random().toString(36).slice(2)}-${Date.now()}`;
 
     if (!this.privateKey) {
@@ -76,7 +82,8 @@ export class MantleAgent {
       this,
       this.model,
       this.openAiApiKey,
-      this.anthropicApiKey,
+  this.anthropicApiKey,
+  { getMessageHistory: this.getMessageHistory },
     );
   }
 

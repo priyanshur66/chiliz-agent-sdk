@@ -6,7 +6,7 @@ import { modelMapping } from './utils/models.js';
 import { ChatAnthropic } from '@langchain/anthropic';
 import { SystemMessage } from '@langchain/core/messages';
 import { RunnableWithMessageHistory } from '@langchain/core/runnables';
-import { InMemoryChatMessageHistory } from '@langchain/core/chat_history';
+import { InMemoryChatMessageHistory, type BaseChatMessageHistory } from '@langchain/core/chat_history';
 
 const systemMessage = new SystemMessage(
   ` You are an AI agent on Mantle network capable of executing all kinds of transactions and interacting with the Mantle blockchain.
@@ -32,6 +32,9 @@ export const createAgent = (
   modelName: keyof typeof modelMapping,
   openAiApiKey?: string,
   anthropicApiKey?: string,
+  options?: {
+    getMessageHistory?: (sessionId: string) => BaseChatMessageHistory;
+  },
 ) => {
   const model = () => {
     if (modelMapping[modelName] === 'openai') {
@@ -74,11 +77,14 @@ export const createAgent = (
   });
 
   // Wrap executor with per-session message history
-  // Maintain a per-session message history map
+  // Maintain a per-session message history map when no external provider is passed
   const histories = new Map<string, InMemoryChatMessageHistory>();
   const agentWithHistory = new RunnableWithMessageHistory({
     runnable: executor,
     getMessageHistory: (sessionId: string) => {
+      if (options?.getMessageHistory) {
+        return options.getMessageHistory(sessionId);
+      }
       let history = histories.get(sessionId);
       if (!history) {
         history = new InMemoryChatMessageHistory();

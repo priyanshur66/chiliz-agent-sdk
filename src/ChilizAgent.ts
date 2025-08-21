@@ -16,6 +16,7 @@ export interface ChilizAgentConfig {
   model: keyof typeof modelMapping;
   openAiApiKey?: string;
   anthropicApiKey?: string;
+  personalityPrompt?: string;
   memory?: {
     getMessageHistory?: (sessionId: string) => BaseChatMessageHistory;
   };
@@ -64,8 +65,8 @@ export class ChilizAgent {
     this.model = config.model;
     this.openAiApiKey = config.openAiApiKey;
     this.anthropicApiKey = config.anthropicApiKey;
-  this.getMessageHistory = config.memory?.getMessageHistory;
-  this.defaultSessionId = `chiliz-agent-${Math.random().toString(36).slice(2)}-${Date.now()}`;
+    this.getMessageHistory = config.memory?.getMessageHistory;
+    this.defaultSessionId = `chiliz-agent-${Math.random().toString(36).slice(2)}-${Date.now()}`;
 
     if (!this.privateKey) {
       throw new Error('Private key is required.');
@@ -82,8 +83,11 @@ export class ChilizAgent {
       this,
       this.model,
       this.openAiApiKey,
-  this.anthropicApiKey,
-  { getMessageHistory: this.getMessageHistory },
+      this.anthropicApiKey,
+      { 
+        getMessageHistory: this.getMessageHistory,
+        personalityPrompt: config.personalityPrompt
+      },
     );
   }
 

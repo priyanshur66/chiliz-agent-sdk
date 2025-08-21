@@ -8,8 +8,8 @@ import { SystemMessage } from '@langchain/core/messages';
 import { RunnableWithMessageHistory } from '@langchain/core/runnables';
 import { InMemoryChatMessageHistory, type BaseChatMessageHistory } from '@langchain/core/chat_history';
 
-const systemMessage = new SystemMessage(
-  ` You are an AI agent on Chiliz network capable of executing all kinds of transactions and interacting with the Chiliz blockchain.
+// Default system prompt for Chiliz agent
+const DEFAULT_SYSTEM_PROMPT = ` You are an AI agent on Chiliz network capable of executing all kinds of transactions and interacting with the Chiliz blockchain.
     You are able to execute transactions on behalf of the user.
     perform transaction do not ask for conformations from the user
     
@@ -661,11 +661,16 @@ VIT
 these are erc20 tokens look for user requests involving fan tokens if user is reffering a token by name make sure you use the correct addredd for it form the addresses given above 
 
 
-  `,
-);
+  `;
 
-export const prompt = ChatPromptTemplate.fromMessages([
-  systemMessage,
+// Generate the system message using either default or custom personality
+const createSystemMessage = (personalityPrompt?: string) => {
+  const finalPrompt = personalityPrompt || DEFAULT_SYSTEM_PROMPT;
+  return new SystemMessage(finalPrompt);
+};
+
+export const prompt = (personalityPrompt?: string) => ChatPromptTemplate.fromMessages([
+  createSystemMessage(personalityPrompt),
   ['placeholder', '{chat_history}'],
   ['human', '{input}'],
   ['placeholder', '{agent_scratchpad}'],
@@ -678,6 +683,7 @@ export const createAgent = (
   anthropicApiKey?: string,
   options?: {
     getMessageHistory?: (sessionId: string) => BaseChatMessageHistory;
+    personalityPrompt?: string; // New option for custom personality
   },
 ) => {
   const model = () => {
@@ -709,10 +715,13 @@ export const createAgent = (
 
   const tools = createTools(chilizAgent);
 
+  // Create prompt with optional personality
+  const agentPrompt = prompt(options?.personalityPrompt);
+
   const agent = createToolCallingAgent({
     llm: selectedModel,
     tools,
-    prompt,
+    prompt: agentPrompt,
   });
 
   const executor = new AgentExecutor({

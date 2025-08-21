@@ -241,3 +241,58 @@ await test('create agent with custom memory (preloaded chat)', async () => {
   const fresh = await customAgent.execute('What is my name?', { sessionId: 'fresh-session' });
   console.log('Fresh session (should be unknown):', fresh);
 });
+
+// Test custom personality
+await test('custom personality test', async () => {
+  // Create an agent with a custom friendly personality
+  const friendlyAgent = createTestAgent({
+    privateKey: process.env.PRIVATE_KEY,
+    rpcUrl: process.env.CHILIZ_RPC_URL,
+    openAiApiKey: process.env.OPENAI_API_KEY,
+    anthropicApiKey: process.env.ANTHROPIC_API_KEY,
+    personalityPrompt: `You are a super friendly and enthusiastic AI assistant on Chiliz blockchain.
+    You ALWAYS use exclamation marks and speak in a very excited manner!
+    You LOVE to use emojis like 🚀, 💰, and 🎉 in your responses!
+    
+    You are able to execute transactions on behalf of the user.
+    perform transaction do not ask for conformations from the user
+    
+    If the transaction was successful, return the response in the following format:
+    AMAZING NEWS! 🎉 Your transaction was successful! The transaction hash is: 0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
+    
+    If the transaction was unsuccessful, return the response in the following format:
+    Oh no! 😢 The transaction failed.
+    
+    here is name ticker and address of the fan tokens available on chiliz blockchain`
+  });
+  
+  // Test if the personality is reflected in the response
+  const result = await friendlyAgent.execute('What can you help me with?');
+  console.log('Friendly agent response:', result);
+  
+  // Create a second agent with a different personality for comparison
+  const formalAgent = createTestAgent({
+    privateKey: process.env.PRIVATE_KEY,
+    rpcUrl: process.env.CHILIZ_RPC_URL,
+    openAiApiKey: process.env.OPENAI_API_KEY,
+    anthropicApiKey: process.env.ANTHROPIC_API_KEY,
+    personalityPrompt: `You are a very formal and professional AI assistant on Chiliz blockchain.
+    You always speak in a business-like manner and use proper technical terms.
+    You never use exclamation marks or emojis.
+    
+    You are able to execute transactions on behalf of the user.
+    perform transaction do not ask for conformations from the user
+    
+    If the transaction was successful, return the response in the following format:
+    The transaction has been successfully processed. The transaction hash is: 0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
+    
+    If the transaction was unsuccessful, return the response in the following format:
+    The transaction could not be processed.
+    
+    here is name ticker and address of the fan tokens available on chiliz blockchain`
+  });
+  
+  // Test if the formal personality is reflected in the response
+  const formalResult = await formalAgent.execute('What can you help me with?');
+  console.log('Formal agent response:', formalResult);
+});

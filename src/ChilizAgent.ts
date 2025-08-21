@@ -1,8 +1,8 @@
-import { transferMnt } from './tools/mantle/mntOperations.js';
-import { transferErc20, burnErc20 } from './tools/mantle/erc20Operations.js';
-import { getMntBalance } from './tools/mantle/getMntBalance.js';
-import { getErc20Balance } from './tools/mantle/getErc20Balance.js';
-import { deployContract } from './tools/mantle/deployContract.js';
+import { transferChz } from './tools/chiliz/chzOperations.js';
+import { transferErc20, burnErc20 } from './tools/chiliz/erc20Operations.js';
+import { getChzBalance } from './tools/chiliz/getChzBalance.js';
+import { getErc20Balance } from './tools/chiliz/getErc20Balance.js';
+import { deployContract } from './tools/chiliz/deployContract.js';
 import { initializeClient, setCurrentPrivateKey } from './core/client.js';
 import { createAgent } from './agent.js';
 import { applyFirewall } from './aifirewall/index.js';
@@ -10,7 +10,7 @@ import type { Runnable } from '@langchain/core/runnables';
 import type { BaseChatMessageHistory } from '@langchain/core/chat_history';
 import type { modelMapping } from './utils/models.js';
 
-export interface MantleAgentConfig {
+export interface ChilizAgentConfig {
   privateKey: string;
   rpcUrl: string;
   model: keyof typeof modelMapping;
@@ -21,7 +21,7 @@ export interface MantleAgentConfig {
   };
 }
 
-export interface TransferMntParams {
+export interface TransferChzParams {
   toAddress: string;
   amount: string;
 }
@@ -48,7 +48,7 @@ export interface DeployContractParams {
   args?: any[];
 }
 
-export class MantleAgent {
+export class ChilizAgent {
   private privateKey: string;
   private rpcUrl: string;
   private agentExecutor: Runnable;
@@ -58,14 +58,14 @@ export class MantleAgent {
   private defaultSessionId: string;
   private getMessageHistory?: (sessionId: string) => BaseChatMessageHistory;
 
-  constructor(config: MantleAgentConfig) {
+  constructor(config: ChilizAgentConfig) {
     this.privateKey = config.privateKey;
     this.rpcUrl = config.rpcUrl;
     this.model = config.model;
     this.openAiApiKey = config.openAiApiKey;
     this.anthropicApiKey = config.anthropicApiKey;
   this.getMessageHistory = config.memory?.getMessageHistory;
-  this.defaultSessionId = `mantle-agent-${Math.random().toString(36).slice(2)}-${Date.now()}`;
+  this.defaultSessionId = `chiliz-agent-${Math.random().toString(36).slice(2)}-${Date.now()}`;
 
     if (!this.privateKey) {
       throw new Error('Private key is required.');
@@ -112,9 +112,9 @@ export class MantleAgent {
     return response;
   }
 
-  async transferMnt(params: TransferMntParams) {
+  async transferChz(params: TransferChzParams) {
     setCurrentPrivateKey(this.privateKey);
-    return await transferMnt(params);
+    return await transferChz(params);
   }
 
   async transferErc20(params: TransferErc20Params) {
@@ -127,9 +127,9 @@ export class MantleAgent {
     return await burnErc20(params);
   }
 
-  async getMntBalance(params?: { walletAddress?: string }) {
+  async getChzBalance(params?: { walletAddress?: string }) {
     setCurrentPrivateKey(this.privateKey);
-    return await getMntBalance(params || {});
+    return await getChzBalance(params || {});
   }
 
   async getErc20Balance(params: GetErc20BalanceParams) {

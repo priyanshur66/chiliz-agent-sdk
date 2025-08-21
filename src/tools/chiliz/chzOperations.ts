@@ -1,7 +1,7 @@
 import { ethers, parseEther } from "ethers";
 import { getSigner, getProvider, getAgentAddress } from "../../core/client";
 
-export const transferMnt = async ({
+export const transferChz = async ({
   toAddress,
   amount
 }: {
@@ -61,12 +61,12 @@ export const transferMnt = async ({
       const totalRequiredFormatted = ethers.formatEther(totalRequired);
       const gasCostFormatted = ethers.formatEther(gasCost);
       throw new Error(
-        `Insufficient MNT balance. Current: ${currentBalanceFormatted} MNT, ` +
-        `Required: ${totalRequiredFormatted} MNT (${amount} MNT + ${gasCostFormatted} MNT gas)`
+        `Insufficient CHZ balance. Current: ${currentBalanceFormatted} CHZ, ` +
+        `Required: ${totalRequiredFormatted} CHZ (${amount} CHZ + ${gasCostFormatted} CHZ gas)`
       );
     }
 
-    console.log(`Transferring ${amount} MNT to ${toAddress}...`);
+    console.log(`Transferring ${amount} CHZ to ${toAddress}...`);
     
     // Execute transfer
     const tx = await signer.sendTransaction({
@@ -75,7 +75,7 @@ export const transferMnt = async ({
       gasLimit: gasEstimate
     });
     
-    console.log(`MNT transfer transaction sent: ${tx.hash}`);
+    console.log(`CHZ transfer transaction sent: ${tx.hash}`);
     
     // Wait for confirmation
     const receipt = await tx.wait();
@@ -88,11 +88,11 @@ export const transferMnt = async ({
       throw new Error("Transaction failed");
     }
     
-    console.log(`✅ MNT transfer completed successfully. Transaction hash: ${tx.hash}`);
+    console.log(`✅ CHZ transfer completed successfully. Transaction hash: ${tx.hash}`);
     return tx.hash;
     
   } catch (error: any) {
-    console.error("MNT transfer failed:", error.message);
+    console.error("CHZ transfer failed:", error.message);
     
     // Handle specific error types
     if (error.code === 'INSUFFICIENT_FUNDS') {
@@ -102,11 +102,11 @@ export const transferMnt = async ({
     } else if (error.code === 'TIMEOUT') {
       throw new Error("Transfer transaction timed out");
     } else if (error.message.includes("insufficient funds")) {
-      throw new Error("Insufficient MNT balance for transfer and gas fees");
+      throw new Error("Insufficient CHZ balance for transfer and gas fees");
     } else if (error.message.includes("gas")) {
       throw new Error("Gas estimation failed or gas limit exceeded");
     }
     
-    throw new Error(`MNT transfer failed: ${error.message}`);
+    throw new Error(`CHZ transfer failed: ${error.message}`);
   }
 };

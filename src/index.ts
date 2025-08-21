@@ -1,4 +1,4 @@
-export * from './MantleAgent.js';
+export * from './ChilizAgent.js';
 export * from './tools.js';
-export * from './tools/mantle/index.js';
+export * from './tools/chiliz/index.js';
 export * from './core/client.js';

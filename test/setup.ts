@@ -1,22 +1,22 @@
-import { MantleAgent, type MantleAgentConfig } from '../src/MantleAgent.js';
+import { ChilizAgent, type ChilizAgentConfig } from '../src/ChilizAgent.js';
 
-export type MantleAgentType = MantleAgent;
+export type ChilizAgentType = ChilizAgent;
 
 
-export const createTestAgent = (config?: Partial<MantleAgentConfig>): MantleAgent => {
+export const createTestAgent = (config?: Partial<ChilizAgentConfig>): ChilizAgent => {
   if (!config?.privateKey) {
     throw new Error('privateKey is required in config');
   }
 
-  const defaultConfig: MantleAgentConfig = {
+  const defaultConfig: ChilizAgentConfig = {
     privateKey: config.privateKey,
-    rpcUrl: config?.rpcUrl || 'https://rpc.sepolia.mantle.xyz',
+    rpcUrl: config?.rpcUrl || 'https://spicy-rpc.chiliz.com/',
     model: config?.model || 'gpt-4o-mini',
     openAiApiKey: config?.openAiApiKey,
     anthropicApiKey: config?.anthropicApiKey,
   };
 
-  return new MantleAgent(defaultConfig);
+  return new ChilizAgent(defaultConfig);
 };
 
 

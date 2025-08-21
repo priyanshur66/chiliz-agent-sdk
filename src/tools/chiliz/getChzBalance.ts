@@ -1,7 +1,7 @@
 import { ethers } from "ethers";
 import { getProvider, getAgentAddress } from "../../core/client";
 
-export const getMntBalance = async ({ 
+export const getChzBalance = async ({ 
   walletAddress
 }: { 
   walletAddress?: string;
@@ -24,7 +24,7 @@ export const getMntBalance = async ({
     const balance = await provider.getBalance(addressToCheck);
     const formattedBalance = ethers.formatEther(balance);
     const numericBalance = parseFloat(formattedBalance);
-    return `${numericBalance} MNT`;
+    return `${numericBalance} CHZ`;
   } catch (error: any) {
     throw new Error(`Error: ${error.message}`);
   }

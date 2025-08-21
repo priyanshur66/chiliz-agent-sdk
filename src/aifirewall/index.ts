@@ -1,12 +1,12 @@
 // src/aifirewall/index.ts
 import { detectPrivateKeyRequest } from './patternMatching.js';
 import { sanitizePromptWithLLM } from './llmSanitizer.js';
-import type { MantleAgentConfig } from '../MantleAgent.js';
+import type { ChilizAgentConfig } from '../ChilizAgent.js';
 
 export async function applyFirewall(
   prompt: string,
   config: Pick<
-    MantleAgentConfig,
+    ChilizAgentConfig,
     'model' | 'openAiApiKey' | 'anthropicApiKey'
   >,
 ): Promise<string> {

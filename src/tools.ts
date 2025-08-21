@@ -2,26 +2,26 @@ import { tool } from '@langchain/core/tools';
 import { z } from 'zod';
 
 // Import functions
-import { transferMnt } from './tools/mantle/mntOperations.js';
-import { transferErc20, burnErc20 } from './tools/mantle/erc20Operations.js';
-import { getMntBalance } from './tools/mantle/getMntBalance.js';
-import { getErc20Balance } from './tools/mantle/getErc20Balance.js';
-import { deployContract } from './tools/mantle/deployContract.js';
+import { transferChz } from './tools/chiliz/chzOperations.js';
+import { transferErc20, burnErc20 } from './tools/chiliz/erc20Operations.js';
+import { getChzBalance } from './tools/chiliz/getChzBalance.js';
+import { getErc20Balance } from './tools/chiliz/getErc20Balance.js';
+import { deployContract } from './tools/chiliz/deployContract.js';
 import { setCurrentPrivateKey } from './core/client.js';
 
 // Types
-type MantleAgentInterface = {
+type ChilizAgentInterface = {
   getCredentials: () => { privateKey: string };
 };
 
 /**
  * Wraps a function to inject the private key from the agent
  * @param fn - The function to wrap
- * @param agent - The MantleAgent instance containing credentials
+ * @param agent - The ChilizAgent instance containing credentials
  */
 const withPrivateKey = <T>(
   fn: (params: T) => Promise<any>,
-  agent: MantleAgentInterface,
+  agent: ChilizAgentInterface,
 ) => {
   return (params: T) => {
     // Set the private key in the client before calling the function
@@ -32,9 +32,9 @@ const withPrivateKey = <T>(
 };
 
 // Schema definitions
-const transferMntSchema = z.object({
-  toAddress: z.string().describe('The wallet address to transfer MNT to'),
-  amount: z.string().describe('The amount of MNT to transfer'),
+const transferChzSchema = z.object({
+  toAddress: z.string().describe('The wallet address to transfer CHZ to'),
+  amount: z.string().describe('The amount of CHZ to transfer'),
 });
 
 const transferErc20Schema = z.object({
@@ -48,8 +48,8 @@ const burnErc20Schema = z.object({
   amount: z.string().describe('The amount of tokens to burn'),
 });
 
-const getMntBalanceSchema = z.object({
-  walletAddress: z.string().nullable().optional().describe('The wallet address to check MNT balance (optional, uses agent wallet if not provided)'),
+const getChzBalanceSchema = z.object({
+  walletAddress: z.string().nullable().optional().describe('The wallet address to check CHZ balance (optional, uses agent wallet if not provided)'),
 });
 
 const getErc20BalanceSchema = z.object({
@@ -66,11 +66,11 @@ const deployContractSchema = z.object({
 /**
  * Creates and returns all tools with injected agent credentials
  */
-export const createTools = (agent: MantleAgentInterface) => [
-  tool(withPrivateKey(transferMnt, agent), {
-    name: 'transfer_mnt',
-    description: 'Transfer MNT (native Mantle token) to another wallet',
-    schema: transferMntSchema,
+export const createTools = (agent: ChilizAgentInterface) => [
+  tool(withPrivateKey(transferChz, agent), {
+    name: 'transfer_chz',
+    description: 'Transfer CHZ (native Chiliz token) to another wallet',
+    schema: transferChzSchema,
   }),
 
   tool(withPrivateKey(transferErc20, agent), {
@@ -85,10 +85,10 @@ export const createTools = (agent: MantleAgentInterface) => [
     schema: burnErc20Schema,
   }),
 
-  tool(withPrivateKey(getMntBalance, agent), {
-    name: 'get_mnt_balance',
-    description: 'Get MNT balance of a wallet',
-    schema: getMntBalanceSchema,
+  tool(withPrivateKey(getChzBalance, agent), {
+    name: 'get_chz_balance',
+    description: 'Get CHZ balance of a wallet',
+    schema: getChzBalanceSchema,
   }),
 
   tool(withPrivateKey(getErc20Balance, agent), {
@@ -99,7 +99,7 @@ export const createTools = (agent: MantleAgentInterface) => [
 
   tool(withPrivateKey(deployContract, agent), {
     name: 'deploy_contract',
-    description: 'Deploy a smart contract to Mantle network',
+    description: 'Deploy a smart contract to Chiliz network',
     schema: deployContractSchema,
   }),
 ];

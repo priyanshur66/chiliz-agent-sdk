@@ -1,5 +1,5 @@
 {
-  "name": "mantle-agent-kit",
+  "name": "chiliz-agent-kit",
   "version": "0.0.1",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -13,17 +13,17 @@
   },
   "author": "",
   "license": "ISC",
-  "description": "An AI agent SDK for Mantle blockchain",
+  "description": "An AI agent SDK for Chiliz blockchain",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/priyanshur66/mantle-agent-kit.git"
+    "url": "git+https://github.com/priyanshur66/chiliz-agent-kit.git"
   },
-  "homepage": "https://github.com/priyanshur66/mantle-agent-kit#readme",
+  "homepage": "https://github.com/priyanshur66/chiliz-agent-kit#readme",
   "bugs": {
-    "url": "https://github.com/priyanshur66/mantle-agent-kit/issues"
+    "url": "https://github.com/priyanshur66/chiliz-agent-kit/issues"
   },
   "keywords": [
-    "mantle",
+    "chiliz",
     "blockchain",
     "ai",
     "agent",

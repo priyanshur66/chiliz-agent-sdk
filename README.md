@@ -1,4 +1,4 @@
-# Chiliz Agent Kit
+# Chiliz Agent Sdk
 
 An AI agent SDK for the Chiliz blockchain that enables interaction with Chiliz network through natural language prompts
 ## Features
@@ -14,7 +14,7 @@ An AI agent SDK for the Chiliz blockchain that enables interaction with Chiliz n
 ## Installation
 
 ```bash
-npm install chiliz-agent-kit
+npm install chiliz-agent-sdk
 ```
 
 ## Quick Start
@@ -22,7 +22,7 @@ npm install chiliz-agent-kit
 ### Basic Setup
 
 ```typescript
-import { ChilizAgent } from 'chiliz-agent-kit';
+import { ChilizAgent } from 'chiliz-agent-sdk';
 
 const agent = new ChilizAgent({
   privateKey: 'your-private-key',
@@ -213,7 +213,7 @@ Chain ID: 88882
 ### Example 1: Basic Token Operations
 
 ```typescript
-import { ChilizAgent } from 'chiliz-agent-kit';
+import { ChilizAgent } from 'chiliz-agent-sdk';
 import { config } from 'dotenv';
 
 config(); // Load environment variables

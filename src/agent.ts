@@ -665,7 +665,10 @@ these are erc20 tokens look for user requests involving fan tokens if user is re
 
 // Generate the system message using either default or custom personality
 const createSystemMessage = (personalityPrompt?: string) => {
-  const finalPrompt = personalityPrompt || DEFAULT_SYSTEM_PROMPT;
+  // If custom personality is provided, extend the default prompt with it
+  const finalPrompt = personalityPrompt 
+    ? `${DEFAULT_SYSTEM_PROMPT}\n\nAdditional Personality Traits:\n${personalityPrompt}`
+    : DEFAULT_SYSTEM_PROMPT;
   return new SystemMessage(finalPrompt);
 };
 
